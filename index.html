@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elton & Ayisha</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --pink:#f7a1c4; --rose:#e75480; --cream:#fff6f9; --dark:#3a2230; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Poppins',sans-serif; background:var(--cream); color:var(--dark); overflow-x:hidden; }
+  h1,h2,.script { font-family:'Dancing Script',cursive; }
+
+  .hero { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:2rem; background:linear-gradient(160deg,#ffd6e7,#fff6f9 60%,#ffe9d6); position:relative; overflow:hidden; }
+  .cover { background:#fff; padding:.7rem .7rem 1.2rem; border-radius:6px; box-shadow:0 14px 40px rgba(231,84,128,.25); transform:rotate(-2deg); margin-bottom:1.5rem; position:relative; z-index:1; }
+  .cover img { display:block; max-height:46vh; max-width:80vw; border-radius:3px; }
+  .hero h1 { font-size:clamp(3rem,10vw,6.5rem); color:var(--rose); }
+  .hero p { font-size:1.15rem; margin-top:.6rem; opacity:.8; }
+  .counter { display:flex; gap:1rem; margin-top:2.2rem; flex-wrap:wrap; justify-content:center; }
+  .counter div { background:#fff; border-radius:18px; padding:1rem 1.3rem; min-width:90px; box-shadow:0 8px 24px rgba(231,84,128,.15); }
+  .counter b { display:block; font-size:2rem; color:var(--rose); }
+  .counter span { font-size:.8rem; text-transform:uppercase; letter-spacing:1px; opacity:.7; }
+  .scroll { position:absolute; bottom:2rem; animation:bob 2s infinite; font-size:1.5rem; color:var(--rose); }
+  @keyframes bob { 50% { transform:translateY(8px); } }
+
+  .heart { position:absolute; color:var(--pink); opacity:.5; animation:float linear infinite; pointer-events:none; }
+  @keyframes float { from { transform:translateY(110vh) rotate(0); } to { transform:translateY(-10vh) rotate(360deg); } }
+
+  section { padding:5rem 1.5rem; max-width:1100px; margin:auto; }
+  section h2 { font-size:3rem; color:var(--rose); text-align:center; }
+  section .sub { text-align:center; opacity:.7; margin-bottom:2.5rem; }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1.2rem; }
+  .photo { background:#fff; padding:.7rem .7rem 1.4rem; border-radius:6px; box-shadow:0 10px 25px rgba(0,0,0,.08);
+    transition:transform .3s; cursor:pointer; }
+  .photo:nth-child(odd) { transform:rotate(-2deg); } .photo:nth-child(even) { transform:rotate(2deg); }
+  .photo:hover { transform:rotate(0) scale(1.04); }
+  .photo .ph { aspect-ratio:4/5; }
+  .photo img, .photo .ph { width:100%; height:auto; object-fit:cover; border-radius:3px; display:block; }
+  .photo .ph { background:linear-gradient(135deg,#ffe0ec,#ffd1b8); display:flex; align-items:center; justify-content:center; font-size:2.5rem; }
+  .photo p { font-family:'Dancing Script',cursive; font-size:1.4rem; text-align:center; margin-top:.6rem; }
+
+  .divider { text-align:center; font-size:1.6rem; color:var(--pink); letter-spacing:1rem; }
+
+  .note { background:#fff; border-radius:24px; padding:3rem 2rem; text-align:center; box-shadow:0 12px 40px rgba(231,84,128,.15); max-width:700px; margin:auto; }
+  .note p { font-size:1.1rem; line-height:1.9; }
+  .note .sign { font-family:'Dancing Script',cursive; font-size:2rem; color:var(--rose); margin-top:1.5rem; }
+
+  .start { display:flex; justify-content:center; }
+  .start .photo { max-width:520px; transform:rotate(-1.5deg); }
+  .start .photo img { aspect-ratio:4/3; }
+  .lightbox { position:fixed; inset:0; background:rgba(30,10,20,.9); display:none; align-items:center; justify-content:center; z-index:10; }
+  .lightbox.open { display:flex; }
+  .lightbox img { max-width:90vw; max-height:85vh; border-radius:8px; }
+  footer { text-align:center; padding:3rem 1rem; opacity:.6; }
+</style>
+</head>
+<body>
+
+<header class="hero" id="hero">
+  <div class="cover"><img src="images/cover.jpg" alt="Elton and Ayisha"></div>
+  <h1>Elton & Ayisha</h1>
+  <p>Just us, since 30 January 2026 ♡</p>
+  <div class="counter">
+    <div><b id="d">0</b><span>Days</span></div>
+    <div><b id="h">0</b><span>Hours</span></div>
+    <div><b id="m">0</b><span>Minutes</span></div>
+    <div><b id="s">0</b><span>Seconds</span></div>
+  </div>
+  <div class="scroll">↓</div>
+</header>
+
+<section>
+  <h2>Where It All Started</h2>
+  <p class="sub">30 January 2026: one picture, and everything after it.</p>
+  <div class="start"><div class="photo" onclick="lbimg.src=this.querySelector('img').src;lb.classList.add('open')"><img src="images/start.jpg" alt="Elton and Ayisha, where it all started"><p>Day one ♡</p></div></div>
+</section>
+<div class="divider">♡ ♡ ♡</div>
+
+<section>
+  <h2>Dinner Nights</h2>
+  <p class="sub">Good food, better company.</p>
+  <div class="grid" data-folder="dinner" data-caption="Dinner night ♡"></div>
+</section>
+<div class="divider">♡ ♡ ♡</div>
+
+<section>
+  <h2>Morning Calls</h2>
+  <p class="sub">Blurry, sleepy, laughing. The best way to start a day.</p>
+  <div class="grid" data-folder="calls" data-caption="Morning call ♡"></div>
+</section>
+<div class="divider">♡ ♡ ♡</div>
+
+<section>
+  <h2>FaceTime</h2>
+  <p class="sub">Mi amor on the other side of the screen.</p>
+  <div class="grid" data-folder="facetime" data-caption="FaceTime ♡"></div>
+</section>
+<div class="divider">♡ ♡ ♡</div>
+
+<section>
+  <h2>Night Learning</h2>
+  <p class="sub">Late nights, books open, still laughing.</p>
+  <div class="grid" data-folder="learning" data-caption="Night learning"></div>
+</section>
+<div class="divider">♡ ♡ ♡</div>
+
+<section>
+  <h2>Colour Walk</h2>
+  <p class="sub">Covered in colour, grinning the whole way.</p>
+  <div class="grid" data-folder="colourwalk" data-caption="Colour walk"></div>
+</section>
+<div class="divider">♡ ♡ ♡</div>
+
+<section>
+  <h2>Matriculation</h2>
+  <p class="sub">Dressed up, sun out, us.</p>
+  <div class="grid" data-folder="hangouts" data-caption="Matriculation"></div>
+</section>
+
+<section>
+  <h2>My Winner</h2>
+  <p class="sub">That smile when she looks at me. Every time.</p>
+  <div class="grid" data-folder="winner" data-caption="My winner ♡"></div>
+</section>
+<div class="divider">♡ ♡ ♡</div>
+
+<section>
+  <h2>My Award Winner</h2>
+  <p class="sub">Dinner &amp; Awards Night. She took home the star. 🏆</p>
+  <div class="grid" data-folder="awards" data-caption="My award winner ♡"></div>
+</section>
+<div class="divider">♡ ♡ ♡</div>
+
+<section>
+  <h2>GAYO: My Fashionista</h2>
+  <p class="sub">Pearls on the glasses, vintage shirt, and serving looks at the conference.</p>
+  <div class="grid" data-folder="gayo" data-caption="My fashionista ♡"></div>
+</section>
+<div class="divider">♡ ♡ ♡</div>
+
+<section>
+  <h2>My Girl</h2>
+  <p class="sub">Ayisha, just being her.</p>
+  <div class="grid" data-folder="mygirl" data-caption="My girl ♡"></div>
+  <p class="sub" style="margin-top:2.5rem;font-family:'Dancing Script',cursive;font-size:1.7rem;opacity:1;color:var(--rose);max-width:700px;margin-left:auto;margin-right:auto;line-height:1.5">I don't care how silly you think you look in these pictures. You actually look small and cute, and someday I want to come back and look at them again. ♡</p>
+</section>
+<div class="divider">♡ ♡ ♡</div>
+
+<section>
+  <h2>Us</h2>
+  <p class="sub">Me in your screen, you in mine.</p>
+  <div class="grid" data-folder="us" data-caption="Us ♡"></div>
+</section>
+<div class="divider">♡ ♡ ♡</div>
+
+<section>
+  <h2>You</h2>
+  <p class="sub">Just you. Laughing, posing, being the best part of every day.</p>
+  <div class="grid" data-folder="you" data-caption="You ♡"></div>
+</section>
+<div class="divider">♡ ♡ ♡</div>
+
+<section>
+  <div class="note">
+    <p>Ayisha, from the 30th of January until now, every dinner, every late study night and every random hangout has been better because you were there. Here's to us, and to many more moments that are just ours.</p>
+    <div class="sign">— Elton, for my girl ♡</div>
+  </div>
+</section>
+
+<footer>Made with love · Elton & Ayisha</footer>
+
+<div class="lightbox" id="lb"><img id="lbimg" alt=""></div>
+
+<script>
+  // Counter
+  const start = new Date(2026, 0, 30);
+  function tick() {
+    let t = Math.max(0, Math.floor((Date.now() - start) / 1000));
+    d.textContent = Math.floor(t / 86400);
+    h.textContent = Math.floor(t % 86400 / 3600);
+    m.textContent = Math.floor(t % 3600 / 60);
+    s.textContent = t % 60;
+  }
+  tick(); setInterval(tick, 1000);
+
+  // Floating hearts
+  const hero = document.getElementById('hero');
+  for (let i = 0; i < 18; i++) {
+    const el = document.createElement('span');
+    el.className = 'heart'; el.textContent = '♥';
+    el.style.left = Math.random() * 100 + '%';
+    el.style.fontSize = 12 + Math.random() * 22 + 'px';
+    el.style.animationDuration = 8 + Math.random() * 10 + 's';
+    el.style.animationDelay = -Math.random() * 15 + 's';
+    hero.appendChild(el);
+  }
+
+  // Galleries: loads images/<folder>/1.jpg, 2.jpg ... up to 12; placeholders if none found
+  document.querySelectorAll('.grid').forEach(grid => {
+    const folder = grid.dataset.folder, cap = grid.dataset.caption;
+    let found = 0, pending = 20;
+    for (let i = 1; i <= 20; i++) {
+      const img = new Image();
+      img.src = `images/${folder}/${i}.jpg`;
+      img.onload = () => {
+        found++;
+        const card = document.createElement('div');
+        card.className = 'photo'; card.style.order = i;
+        card.innerHTML = `<p>${cap}</p>`;
+        card.prepend(img);
+        card.onclick = () => { lbimg.src = img.src; lb.classList.add('open'); };
+        grid.appendChild(card);
+        if (--pending === 0) done();
+      };
+      img.onerror = () => { if (--pending === 0) done(); };
+    }
+    function done() {
+      if (found) return;
+      const sec = grid.closest('section'), div = sec.nextElementSibling;
+      sec.style.display = 'none';
+      if (div && div.classList.contains('divider')) div.style.display = 'none';
+    }
+  });
+  lb.onclick = () => lb.classList.remove('open');
+</script>
+</body>
+</html>
