@@ -71,8 +71,14 @@ body{background:radial-gradient(ellipse at 50% 35%,#3b2a8a 0%,#1a2366 45%,var(--
 .bar button:disabled{opacity:.3;cursor:default}
 .bar button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #music.off{opacity:.45}
-#ytbox{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;overflow:hidden;z-index:-1}
+#ytbox{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.001;pointer-events:none;overflow:hidden;z-index:-1}
 #ytbox iframe{width:200px;height:113px}
+#ytbox.cover-tap{inset:0;width:100%;height:100%;z-index:101;pointer-events:auto}
+#ytbox.cover-tap iframe{width:100%;height:100%}
+#intro{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 35%,#3b2a8a 0%,#1a2366 50%,#120f33 90%)}
+#intro.show{display:flex}
+.pulse{font-size:40px;margin-top:22px;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.25)}}
 #where{min-width:9em;text-align:center;font-size:15px}
 @media (max-width:759px){
   body{gap:10px;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
@@ -87,6 +93,7 @@ body{background:radial-gradient(ellipse at 50% 35%,#3b2a8a 0%,#1a2366 45%,var(--
 </style>
 </head>
 <body>
+<div id="intro" class="show"><div><div class="script" style="font-size:44px;color:#fff;line-height:1.1">For Ayisha 💜</div><p style="margin-top:12px;color:#dfe3ff;font-style:italic;font-size:18px">Turn your sound on 🔊<br>and tap anywhere to open our book</p><div class="pulse">💜</div></div></div>
 <div class="stage" id="stage"><div class="book" id="book"></div></div>
 <div class="bar">
   <button id="prev" aria-label="Previous page">‹</button>
@@ -224,34 +231,43 @@ document.addEventListener('click', async e => {
   } catch (err) { b.textContent = 'Download failed, try again'; setTimeout(() => b.textContent = label, 3000); }
 });
 // background song: girl in red, "we fell in love in October" (YouTube embed), looping the "you will be my girl" part
-const SONG = { id: 'WECKJ1VzCVA', start: 135, end: 175 };  // the 'my girl, my girl, my girl, you will be my girl' part (2:15 to 2:55), on repeat
-let yt = null, ytReady = false, wantMusic = true, started = false, playing = false;
+const SONG = { id: 'WECKJ1VzCVA', start: 135, end: 175 };  // 2:15 to 2:55, on repeat
+let yt = null, ytReady = false, wantMusic = true, playing = false;
 const mBtn = document.getElementById('music');
 const syncBtn = () => mBtn.classList.toggle('off', !playing);
-const box = document.createElement('div'); box.id = 'ytbox'; box.innerHTML = '<div id="ytp"></div>'; document.body.appendChild(box);
+const intro = document.getElementById('intro');
+const box = document.createElement('div'); box.id = 'ytbox'; box.className = 'cover-tap';
+box.innerHTML = '<div id="ytp"></div>'; document.body.appendChild(box);
+const closeIntro = () => {
+  if (!intro.classList.contains('show')) return;
+  intro.classList.remove('show'); box.className = '';
+};
+const play = () => { if (ytReady) { if (yt.getCurrentTime() < SONG.start - 1) yt.seekTo(SONG.start, true); yt.playVideo(); } };
 window.onYouTubeIframeAPIReady = () => {
   yt = new YT.Player('ytp', {
-    width: 200, height: 113, videoId: SONG.id,
-    playerVars: { start: SONG.start, controls: 0, playsinline: 1, rel: 0, modestbranding: 1 },
+    width: '100%', height: '100%', videoId: SONG.id,
+    playerVars: { start: SONG.start, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, disablekb: 1, fs: 0, iv_load_policy: 3 },
     events: {
-      onReady: () => { ytReady = true; yt.setVolume(70); if (started && wantMusic) yt.playVideo(); },
+      onReady: () => { ytReady = true; yt.setVolume(75); },
       onStateChange: e => {
         playing = e.data === YT.PlayerState.PLAYING; syncBtn();
+        if (playing) closeIntro();
         if (e.data === YT.PlayerState.ENDED && wantMusic) { yt.seekTo(SONG.start, true); yt.playVideo(); }
       }
     }
   });
 };
 const tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
-setInterval(() => { if (ytReady && playing && yt.getCurrentTime() >= SONG.end) yt.seekTo(SONG.start, true); }, 500);
-const play = () => { if (ytReady) { yt.seekTo(Math.max(SONG.start, yt.getCurrentTime() || 0), true); yt.playVideo(); } };
+setInterval(() => { if (ytReady && playing && yt.getCurrentTime() >= SONG.end) yt.seekTo(SONG.start, true); }, 400);
+// her first tap lands on the (invisible) player, which is what iPhones need to allow sound.
+// If the player doesn't start within a moment, open the book anyway and try once more.
+addEventListener('blur', () => setTimeout(() => { if (intro.classList.contains('show')) { play(); setTimeout(closeIntro, 600); } }, 700));
+intro.addEventListener('click', () => { play(); closeIntro(); });
+setTimeout(() => { if (!ytReady) box.className = ''; }, 6000);  // YouTube blocked: let taps reach the intro
 mBtn.onclick = e => {
-  e.stopPropagation(); started = true;
+  e.stopPropagation();
   if (playing) { wantMusic = false; yt && yt.pauseVideo(); } else { wantMusic = true; play(); }
 };
-const firstTouch = () => { if (!started && wantMusic) { started = true; play(); } };
-addEventListener('pointerdown', firstTouch, { once: true });
-addEventListener('keydown', firstTouch, { once: true });
 syncBtn();
 setInterval(() => document.querySelectorAll('[data-days]').forEach(d => d.textContent = days()), 60000);
 size();
