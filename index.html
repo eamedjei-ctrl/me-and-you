@@ -54,7 +54,24 @@ body{background:radial-gradient(ellipse at 50% 35%,#3b2a8a 0%,#1a2366 45%,var(--
 .pic{width:100%;flex:1;position:relative;min-height:0}
 .pic img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;object-fit:contain;background:#fff;padding:6px 6px 8px;box-shadow:0 6px 16px rgba(30,25,80,.25);opacity:0;transition:opacity .4s}
 .pic img.on{opacity:1}
-.pic img{transform:rotate(-1deg)}
+.pic img{transform:rotate(-1deg);animation:glow 3.2s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 6px 16px rgba(30,25,80,.25),0 0 14px 3px rgba(201,167,255,.55),0 0 30px 8px rgba(143,211,255,.25)}50%{box-shadow:0 6px 16px rgba(30,25,80,.25),0 0 20px 6px rgba(255,211,107,.55),0 0 40px 12px rgba(201,167,255,.3)}}
+.lights{position:relative;width:100%;height:26px;flex:none;display:flex;justify-content:space-between;align-items:flex-start;padding:0 30px;margin-bottom:4px}
+.lights::before{content:'';position:absolute;left:0;right:0;top:-6px;height:18px;border-bottom:1.5px solid rgba(60,50,90,.45);border-radius:0 0 50% 50%}
+.lights i{position:relative;width:9px;height:13px;border-radius:50% 50% 45% 45%;background:var(--c);margin-top:calc(6px + 6px * var(--y,0));box-shadow:0 0 8px 3px var(--c);animation:twinkle 1.6s ease-in-out infinite;animation-delay:var(--d)}
+.lights i:nth-child(2),.lights i:nth-child(10){--y:.6}.lights i:nth-child(3),.lights i:nth-child(9){--y:1}.lights i:nth-child(4),.lights i:nth-child(8){--y:1.3}.lights i:nth-child(5),.lights i:nth-child(6),.lights i:nth-child(7){--y:1.5}
+.lights i::before{content:'';position:absolute;top:-4px;left:2px;width:5px;height:5px;background:#5a5470;border-radius:1px}
+@keyframes twinkle{0%,100%{opacity:1;box-shadow:0 0 9px 3px var(--c)}50%{opacity:.45;box-shadow:0 0 3px 1px var(--c)}}
+.paper .inner::before,.paper .inner::after{position:absolute;font-size:22px;line-height:1;opacity:.85;pointer-events:none;filter:saturate(.9)}
+.paper .inner::before{content:'🌸';top:8px;left:10px;transform:rotate(-18deg)}
+.paper .inner::after{content:'🌷';bottom:8px;right:10px;transform:rotate(14deg)}
+.back.paper .inner::before{content:'🌼';left:auto;right:10px}
+.back.paper .inner::after{content:'🌺';right:auto;left:10px}
+.flowers{font-size:20px;letter-spacing:6px;margin:6px 0}
+.leather .inner::before,.leather .inner::after{position:absolute;font-size:26px;pointer-events:none}
+.leather .inner::before{content:'🌸🌷';top:18px;left:20px}
+.leather .inner::after{content:'🌷🌸';bottom:44px;right:20px}
+@media (prefers-reduced-motion:reduce){.lights i,.pic img{animation:none}}
 .emo{font-size:clamp(34px,calc(var(--W)*.12),48px);line-height:1;margin:6px 0 8px}
 .dl{display:inline-block;margin-top:6px;padding:6px 14px;min-height:32px;border-radius:999px;border:1px solid rgba(106,63,196,.35);background:rgba(255,255,255,.7);color:var(--rose);font:italic 14px/1.4 'Cormorant Garamond',serif;text-decoration:none;cursor:pointer}
 .dl:focus-visible{outline:2px solid var(--rose)}
@@ -109,6 +126,7 @@ const start = new Date(2026, 0, 30);
 const book = document.getElementById('book'), stage = document.getElementById('stage');
 const days = () => Math.max(0, Math.floor((Date.now() - start) / 86400000));
 
+const LIGHTS = '<div class="lights" aria-hidden="true">' + Array.from({ length: 11 }, (_, i) => `<i style="--d:${(i * .37) % 1.6}s;--c:${['#ffd36b', '#c9a7ff', '#8fd3ff', '#ff9ad5'][i % 4]}"></i>`).join('') + '</div>';
 let pno = 0;
 const render = p => {
   if (p.t !== 'cover' && p.t !== 'back') pno++;
@@ -116,17 +134,17 @@ const render = p => {
   switch (p.t) {
     case 'cover': return `<div class="inner">
       <div class="photo"><img data-src="images/cover.jpg" alt="Elton and Ayisha"></div>
-      <h1>Elton &amp; Ayisha 💜</h1><div class="since">since 30 January 2026</div>
+      <div class="flowers">🌸 💐 🌸</div><h1>Elton &amp; Ayisha 💜</h1><div class="since">since 30 January 2026</div>
       <div class="hint">tap to open 💜 ›</div></div>`;
     case 'inside': return `<div class="inner"><p class="small">this little book belongs to</p>
       <div class="script" style="font-size:40px;color:var(--rose);line-height:1.1;margin:6px 0 18px">Ayisha</div>
       <div class="days" data-days>${days()}</div><p class="small">days of us, and counting 🥰</p>
       <div class="orn">♡ ♡ ♡</div><p class="small">${TOTAL} moments inside. Turn the pages slowly. 📖</p><button class="dl all" id="dlall" type="button">⬇ Download all photos</button>${num}</div>`;
     case 'title': return `<div class="inner title"><div class="date">${p.d || ''}</div><div class="emo">${p.e || '💜'}</div><h2>${p.h}</h2><p>${p.s}</p>
-      <div class="orn">💜 💙 💜</div>${p.n ? `<div class="count">${p.n} ${p.n > 1 ? 'pages' : 'page'}</div>` : ''}${num}</div>`;
-    case 'photo': return `<div class="inner"><div class="pic"><img data-src="${p.src}" alt="${p.c}"></div><div class="cap">${p.c}</div><a class="dl" href="${p.src}" download aria-label="Download this photo">⬇ Save photo</a>${num}</div>`;
+      <div class="flowers">🌷 🌸 🌼 🌸 🌷</div>${p.n ? `<div class="count">${p.n} ${p.n > 1 ? 'pages' : 'page'}</div>` : ''}${num}</div>`;
+    case 'photo': return `<div class="inner">${LIGHTS}<div class="pic"><img data-src="${p.src}" alt="${p.c}"></div><div class="cap">${p.c}</div><a class="dl" href="${p.src}" download aria-label="Download this photo">⬇ Save photo</a>${num}</div>`;
     case 'text': return `<div class="inner"><div class="orn">♡</div><p class="msg">${p.x}</p>${num}</div>`;
-    case 'letter': return `<div class="inner"><p class="msg">Ayisha, from the 30th of January until now, every dinner, every late study night and every random hangout has been better because you were there. Here's to us, and to many more moments that are just ours.</p><div class="sign">Elton, for my girl 💜💙</div>${num}</div>`;
+    case 'letter': return `<div class="inner"><p class="msg">Ayisha, from the 30th of January until now, every dinner, every late study night and every random hangout has been better because you were there. Here's to us, and to many more moments that are just ours.</p><div class="sign">Elton, for my girl 💜💙</div><div class="flowers">💐</div>${num}</div>`;
     case 'back': return `<div class="inner backcover cover"><div class="photo"><img data-src="images/cover.jpg" alt="Elton and Ayisha"></div><h2>Dear Diary 💌</h2><p>Elton &amp; Ayisha</p></div>`;
     default: return `<div class="inner"><div class="orn">♡</div>${num}</div>`;
   }
@@ -269,6 +287,7 @@ mBtn.onclick = e => {
   if (playing) { wantMusic = false; yt && yt.pauseVideo(); } else { wantMusic = true; play(); }
 };
 syncBtn();
+{ const q = location.hash.match(/^#p(\d+)$/); if (q) { closeIntro(); cur = Math.min(L, +q[1]); update(); } }
 setInterval(() => document.querySelectorAll('[data-days]').forEach(d => d.textContent = days()), 60000);
 size();
 }
