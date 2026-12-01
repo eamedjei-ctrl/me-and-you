@@ -56,6 +56,9 @@ body{background:radial-gradient(ellipse at 50% 35%,#3b2a8a 0%,#1a2366 45%,var(--
 .pic img.on{opacity:1}
 .pic img{transform:rotate(-1deg)}
 .emo{font-size:clamp(34px,calc(var(--W)*.12),48px);line-height:1;margin:6px 0 8px}
+.dl{display:inline-block;margin-top:6px;padding:6px 14px;min-height:32px;border-radius:999px;border:1px solid rgba(106,63,196,.35);background:rgba(255,255,255,.7);color:var(--rose);font:italic 14px/1.4 'Cormorant Garamond',serif;text-decoration:none;cursor:pointer}
+.dl:focus-visible{outline:2px solid var(--rose)}
+.dl.all{margin-top:14px;font-size:15px}
 .date{font-size:14px;letter-spacing:.5px;color:#a08a78;font-style:italic;margin-bottom:4px}
 .cap{font-family:'Dancing Script',cursive;font-size:22px;color:var(--ink);margin-top:10px}
 .msg{font-family:'Dancing Script',cursive;font-size:clamp(20px,calc(var(--W)*.07),27px);line-height:1.45;color:var(--ink)}
@@ -107,10 +110,10 @@ const render = p => {
     case 'inside': return `<div class="inner"><p class="small">this little book belongs to</p>
       <div class="script" style="font-size:40px;color:var(--rose);line-height:1.1;margin:6px 0 18px">Ayisha</div>
       <div class="days" data-days>${days()}</div><p class="small">days of us, and counting 🥰</p>
-      <div class="orn">♡ ♡ ♡</div><p class="small">${TOTAL} moments inside. Turn the pages slowly. 📖</p>${num}</div>`;
+      <div class="orn">♡ ♡ ♡</div><p class="small">${TOTAL} moments inside. Turn the pages slowly. 📖</p><button class="dl all" id="dlall" type="button">⬇ Download all photos</button>${num}</div>`;
     case 'title': return `<div class="inner title"><div class="date">${p.d || ''}</div><div class="emo">${p.e || '💜'}</div><h2>${p.h}</h2><p>${p.s}</p>
       <div class="orn">💜 💙 💜</div>${p.n ? `<div class="count">${p.n} ${p.n > 1 ? 'pages' : 'page'}</div>` : ''}${num}</div>`;
-    case 'photo': return `<div class="inner"><div class="pic"><img data-src="${p.src}" alt="${p.c}"></div><div class="cap">${p.c}</div>${num}</div>`;
+    case 'photo': return `<div class="inner"><div class="pic"><img data-src="${p.src}" alt="${p.c}"></div><div class="cap">${p.c}</div><a class="dl" href="${p.src}" download aria-label="Download this photo">⬇ Save photo</a>${num}</div>`;
     case 'text': return `<div class="inner"><div class="orn">♡</div><p class="msg">${p.x}</p>${num}</div>`;
     case 'letter': return `<div class="inner"><p class="msg">Ayisha, from the 30th of January until now, every dinner, every late study night and every random hangout has been better because you were there. Here's to us, and to many more moments that are just ours.</p><div class="sign">Elton, for my girl 💜💙</div>${num}</div>`;
     case 'back': return `<div class="inner backcover cover"><div class="photo"><img data-src="images/cover.jpg" alt="Elton and Ayisha"></div><h2>Dear Diary 💌</h2><p>Elton &amp; Ayisha</p></div>`;
@@ -185,6 +188,7 @@ prev.onclick = () => go(-1);
 next.onclick = () => go(1);
 addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
 stage.addEventListener('click', e => {
+  if (e.target.closest('.dl')) return;
   const r = stage.getBoundingClientRect(), x = e.clientX - r.left;
   if (narrow) go(x > r.width * .35 ? 1 : -1);
   else go(x > r.width / 2 || cur === 0 ? 1 : -1);
@@ -195,6 +199,25 @@ stage.addEventListener('touchend', e => {
   if (sx === null) return;
   const dx = e.changedTouches[0].clientX - sx; sx = null;
   if (Math.abs(dx) > 40) { e.preventDefault(); go(dx < 0 ? 1 : -1); }
+});
+document.addEventListener('click', async e => {
+  const b = e.target.closest('#dlall'); if (!b) return;
+  e.stopPropagation();
+  const srcs = pages.filter(p => p.t === 'photo').map(p => p.src);
+  const label = b.textContent;
+  try {
+    if (!window.JSZip) await new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); });
+    const zip = new JSZip();
+    for (let i = 0; i < srcs.length; i++) {
+      b.textContent = `Preparing ${i + 1} of ${srcs.length}…`;
+      const r = await fetch(srcs[i]); zip.file(`${String(i + 1).padStart(2, '0')}-${srcs[i].split('/').pop()}`, await r.blob());
+    }
+    b.textContent = 'Zipping…';
+    const blob = await zip.generateAsync({ type: 'blob' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Elton-and-Ayisha.zip';
+    document.body.appendChild(a); a.click(); a.remove();
+    b.textContent = label;
+  } catch (err) { b.textContent = 'Download failed, try again'; setTimeout(() => b.textContent = label, 3000); }
 });
 setInterval(() => document.querySelectorAll('[data-days]').forEach(d => d.textContent = days()), 60000);
 size();
