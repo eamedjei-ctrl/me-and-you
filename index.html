@@ -71,6 +71,9 @@ body{background:radial-gradient(ellipse at 50% 35%,#3b2a8a 0%,#1a2366 45%,var(--
 .bar button:disabled{opacity:.3;cursor:default}
 .bar button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #music.off{opacity:.45}
+#ytbox{position:fixed;right:10px;bottom:10px;width:120px;height:68px;border-radius:8px;overflow:hidden;opacity:.85;box-shadow:0 6px 18px rgba(0,0,0,.4);z-index:50}
+#ytbox iframe{width:100%;height:100%;display:block}
+@media (max-width:759px){#ytbox{width:96px;height:54px;right:6px;bottom:6px}}
 #where{min-width:9em;text-align:center;font-size:15px}
 @media (max-width:759px){
   body{gap:10px;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
@@ -221,50 +224,33 @@ document.addEventListener('click', async e => {
     b.textContent = label;
   } catch (err) { b.textContent = 'Download failed, try again'; setTimeout(() => b.textContent = label, 3000); }
 });
-// soft generated piano-pad music (original, made in the browser)
-const music = (() => {
-  let ctx, master, on = false, timer, step = 0;
-  const chords = [[60,64,67,71],[57,60,64,67],[65,69,72,76],[62,65,69,72]]; // Cmaj7 Am7 Fmaj7 Dm7
-  const hz = m => 440 * 2 ** ((m - 69) / 12);
-  const note = (m, t, dur, vol, type) => {
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = type; o.frequency.value = hz(m);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + (type === 'sine' ? .02 : 1.2));
-    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-    o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + .1);
-  };
-  const tick = () => {
-    const t = ctx.currentTime + .05, c = chords[Math.floor(step / 8) % 4], i = step % 8;
-    if (i === 0) { c.forEach(m => note(m - 12, t, 7.5, .05, 'triangle')); note(c[0] - 24, t, 7.5, .06, 'sine'); }
-    const pat = [0, 2, 1, 3, 2, 1, 3, 2];
-    if (i % 2 === 0 || Math.random() < .5) note(c[pat[i]] + 12, t, 2.4, .045, 'sine');
-    step++;
-  };
-  const start = () => {
-    if (!ctx) {
-      ctx = new (window.AudioContext || window.webkitAudioContext)();
-      master = ctx.createGain(); master.gain.value = .0001;
-      const d = ctx.createDelay(); d.delayTime.value = .42;
-      const fb = ctx.createGain(); fb.gain.value = .35;
-      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200;
-      master.connect(lp); lp.connect(ctx.destination); lp.connect(d); d.connect(fb); fb.connect(d); d.connect(ctx.destination);
-    }
-    ctx.resume(); on = true;
-    master.gain.cancelScheduledValues(ctx.currentTime);
-    master.gain.linearRampToValueAtTime(.9, ctx.currentTime + 2);
-    clearInterval(timer); timer = setInterval(tick, 950); tick();
-  };
-  const stop = () => {
-    on = false; clearInterval(timer);
-    if (ctx) master.gain.linearRampToValueAtTime(.0001, ctx.currentTime + 1);
-  };
-  return { start, stop, get on() { return on; } };
-})();
+// background song: girl in red, "we fell in love in October" (YouTube embed), looping the "you will be my girl" part
+const SONG = { id: 'WECKJ1VzCVA', start: 125, end: 9999 };  // seconds; end 9999 = until the song ends
+let yt = null, ytReady = false, wantMusic = true, started = false, playing = false;
 const mBtn = document.getElementById('music');
-let wantMusic = true, started = false;
-const syncBtn = () => mBtn.classList.toggle('off', !music.on);
-mBtn.onclick = e => { e.stopPropagation(); started = true; if (music.on) { wantMusic = false; music.stop(); } else { wantMusic = true; music.start(); } syncBtn(); };
-const firstTouch = () => { if (!started && wantMusic) { started = true; try { music.start(); } catch (_) {} syncBtn(); } };
+const syncBtn = () => mBtn.classList.toggle('off', !playing);
+const box = document.createElement('div'); box.id = 'ytbox'; box.innerHTML = '<div id="ytp"></div>'; document.body.appendChild(box);
+window.onYouTubeIframeAPIReady = () => {
+  yt = new YT.Player('ytp', {
+    width: 200, height: 113, videoId: SONG.id,
+    playerVars: { start: SONG.start, controls: 0, playsinline: 1, rel: 0, modestbranding: 1 },
+    events: {
+      onReady: () => { ytReady = true; yt.setVolume(70); if (started && wantMusic) yt.playVideo(); },
+      onStateChange: e => {
+        playing = e.data === YT.PlayerState.PLAYING; syncBtn();
+        if (e.data === YT.PlayerState.ENDED && wantMusic) { yt.seekTo(SONG.start, true); yt.playVideo(); }
+      }
+    }
+  });
+};
+const tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
+setInterval(() => { if (ytReady && playing && yt.getCurrentTime() >= SONG.end) yt.seekTo(SONG.start, true); }, 500);
+const play = () => { if (ytReady) { yt.seekTo(Math.max(SONG.start, yt.getCurrentTime() || 0), true); yt.playVideo(); } };
+mBtn.onclick = e => {
+  e.stopPropagation(); started = true;
+  if (playing) { wantMusic = false; yt && yt.pauseVideo(); } else { wantMusic = true; play(); }
+};
+const firstTouch = () => { if (!started && wantMusic) { started = true; play(); } };
 addEventListener('pointerdown', firstTouch, { once: true });
 addEventListener('keydown', firstTouch, { once: true });
 syncBtn();
