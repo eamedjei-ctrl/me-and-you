@@ -5,226 +5,180 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Elton & Ayisha</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
-  :root { --pink:#f7a1c4; --rose:#e75480; --cream:#fff6f9; --dark:#3a2230; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:'Poppins',sans-serif; background:var(--cream); color:var(--dark); overflow-x:hidden; }
-  h1,h2,.script { font-family:'Dancing Script',cursive; }
-
-  .hero { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
-    text-align:center; padding:2rem; background:linear-gradient(160deg,#ffd6e7,#fff6f9 60%,#ffe9d6); position:relative; overflow:hidden; }
-  .cover { background:#fff; padding:.7rem .7rem 1.2rem; border-radius:6px; box-shadow:0 14px 40px rgba(231,84,128,.25); transform:rotate(-2deg); margin-bottom:1.5rem; position:relative; z-index:1; }
-  .cover img { display:block; max-height:46vh; max-width:80vw; border-radius:3px; }
-  .hero h1 { font-size:clamp(3rem,10vw,6.5rem); color:var(--rose); }
-  .hero p { font-size:1.15rem; margin-top:.6rem; opacity:.8; }
-  .counter { display:flex; gap:1rem; margin-top:2.2rem; flex-wrap:wrap; justify-content:center; }
-  .counter div { background:#fff; border-radius:18px; padding:1rem 1.3rem; min-width:90px; box-shadow:0 8px 24px rgba(231,84,128,.15); }
-  .counter b { display:block; font-size:2rem; color:var(--rose); }
-  .counter span { font-size:.8rem; text-transform:uppercase; letter-spacing:1px; opacity:.7; }
-  .scroll { position:absolute; bottom:2rem; animation:bob 2s infinite; font-size:1.5rem; color:var(--rose); }
-  @keyframes bob { 50% { transform:translateY(8px); } }
-
-  .heart { position:absolute; color:var(--pink); opacity:.5; animation:float linear infinite; pointer-events:none; }
-  @keyframes float { from { transform:translateY(110vh) rotate(0); } to { transform:translateY(-10vh) rotate(360deg); } }
-
-  section { padding:5rem 1.5rem; max-width:1100px; margin:auto; }
-  section h2 { font-size:3rem; color:var(--rose); text-align:center; }
-  section .sub { text-align:center; opacity:.7; margin-bottom:2.5rem; }
-
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1.2rem; }
-  .photo { background:#fff; padding:.7rem .7rem 1.4rem; border-radius:6px; box-shadow:0 10px 25px rgba(0,0,0,.08);
-    transition:transform .3s; cursor:pointer; }
-  .photo:nth-child(odd) { transform:rotate(-2deg); } .photo:nth-child(even) { transform:rotate(2deg); }
-  .photo:hover { transform:rotate(0) scale(1.04); }
-  .photo .ph { aspect-ratio:4/5; }
-  .photo img, .photo .ph { width:100%; height:auto; object-fit:cover; border-radius:3px; display:block; }
-  .photo .ph { background:linear-gradient(135deg,#ffe0ec,#ffd1b8); display:flex; align-items:center; justify-content:center; font-size:2.5rem; }
-  .photo p { font-family:'Dancing Script',cursive; font-size:1.4rem; text-align:center; margin-top:.6rem; }
-
-  .divider { text-align:center; font-size:1.6rem; color:var(--pink); letter-spacing:1rem; }
-
-  .note { background:#fff; border-radius:24px; padding:3rem 2rem; text-align:center; box-shadow:0 12px 40px rgba(231,84,128,.15); max-width:700px; margin:auto; }
-  .note p { font-size:1.1rem; line-height:1.9; }
-  .note .sign { font-family:'Dancing Script',cursive; font-size:2rem; color:var(--rose); margin-top:1.5rem; }
-
-  .start { display:flex; justify-content:center; }
-  .start .photo { max-width:520px; transform:rotate(-1.5deg); }
-  .start .photo img { aspect-ratio:4/3; }
-  .lightbox { position:fixed; inset:0; background:rgba(30,10,20,.9); display:none; align-items:center; justify-content:center; z-index:10; }
-  .lightbox.open { display:flex; }
-  .lightbox img { max-width:90vw; max-height:85vh; border-radius:8px; }
-  footer { text-align:center; padding:3rem 1rem; opacity:.6; }
+/* VOICE tender, private, a keepsake
+   IDEA a leather-bound diary she turns page by page
+   PICTURE the open book itself, photos mounted on cream paper
+   COLOUR deep wine ground, burgundy leather, gold foil, cream paper
+   TYPE Dancing Script for the hand-written voice, Cormorant Garamond for print */
+:root{--wine:#3a1420;--leather:#6e1f33;--leather2:#4e1424;--gold:#e0b96a;--paper:#fbf5ea;--ink:#3b2a24;--rose:#b23a5a;--W:340px;--H:470px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{background:radial-gradient(ellipse at 50% 40%,#5a1e30 0%,var(--wine) 70%);color:var(--ink);font:17px/1.5 'Cormorant Garamond',Georgia,serif;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;-webkit-tap-highlight-color:transparent}
+.stage{position:relative;width:calc(var(--W)*2);height:var(--H);perspective:2600px;transition:transform .9s ease}
+.narrow .stage{width:var(--W)}
+.book{position:absolute;top:0;left:var(--W);width:var(--W);height:var(--H)}
+.narrow .book{left:0}
+.leaf{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.05,.3,1);cursor:pointer}
+.leaf.flipped{transform:rotateY(-180deg)}
+.narrow .leaf.keep{visibility:visible!important}
+.narrow .leaf.flipped{visibility:hidden;transition:transform .9s cubic-bezier(.45,.05,.3,1),visibility 0s .9s}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border-radius:2px 8px 8px 2px}
+.back{transform:rotateY(180deg);border-radius:8px 2px 2px 8px}
+.paper{background:linear-gradient(90deg,rgba(0,0,0,.07),transparent 6%) ,var(--paper);box-shadow:inset 0 0 40px rgba(120,80,40,.12)}
+.back.paper{background:linear-gradient(270deg,rgba(0,0,0,.07),transparent 6%),var(--paper)}
+.inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 26px 34px;text-align:center}
+.pno{position:absolute;bottom:12px;left:0;right:0;font-size:13px;color:#a08a78;font-style:italic}
+.script{font-family:'Dancing Script',cursive}
+/* covers */
+.leather{background:radial-gradient(circle at 30% 20%,var(--leather),var(--leather2) 80%);color:var(--gold);box-shadow:inset 0 0 0 10px var(--leather2),inset 0 0 0 12px rgba(224,185,106,.55),inset 0 0 60px rgba(0,0,0,.4)}
+.cover .photo{background:#fff;padding:7px 7px 9px;transform:rotate(-2deg);box-shadow:0 10px 24px rgba(0,0,0,.45);margin-bottom:16px}
+.cover .photo img{display:block;width:calc(var(--W)*.52);height:calc(var(--H)*.4);object-fit:cover}
+.cover h1{font-family:'Dancing Script',cursive;font-size:clamp(30px,calc(var(--W)*.12),48px);line-height:1.05;font-weight:700}
+.cover .since{font-style:italic;font-size:15px;opacity:.85;margin-top:4px}
+.cover .hint{position:absolute;bottom:22px;font-size:13px;letter-spacing:.5px;opacity:.75}
+.backcover h2{font-family:'Dancing Script',cursive;font-size:clamp(38px,calc(var(--W)*.15),60px);font-weight:700}
+.backcover p{font-style:italic;opacity:.8;margin-top:8px;font-size:15px}
+/* paper pages */
+.title h2{font-family:'Dancing Script',cursive;color:var(--rose);font-size:clamp(32px,calc(var(--W)*.12),50px);line-height:1.05;font-weight:700}
+.title p{font-style:italic;font-size:17px;margin-top:10px;max-width:22ch}
+.orn{color:var(--rose);opacity:.6;font-size:20px;letter-spacing:10px;margin:14px 0 4px}
+.count{font-size:13px;color:#a08a78;font-style:italic}
+.pic{width:100%;flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+.pic img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;padding:6px 6px 8px;box-shadow:0 6px 16px rgba(60,30,20,.25);opacity:0;transition:opacity .4s}
+.pic img.on{opacity:1}
+.pic:nth-child(odd) img{transform:rotate(-1.2deg)}
+.cap{font-family:'Dancing Script',cursive;font-size:22px;color:var(--ink);margin-top:10px}
+.msg{font-family:'Dancing Script',cursive;font-size:clamp(20px,calc(var(--W)*.07),27px);line-height:1.45;color:var(--ink)}
+.sign{font-family:'Dancing Script',cursive;color:var(--rose);font-size:26px;margin-top:16px}
+.days{font-family:'Dancing Script',cursive;font-size:clamp(40px,calc(var(--W)*.17),64px);color:var(--rose);line-height:1}
+.small{font-size:14px;font-style:italic;color:#8a7262}
+/* controls */
+.bar{display:flex;align-items:center;gap:14px;color:#f1d9c4;font-style:italic}
+.bar button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(224,185,106,.6);background:rgba(0,0,0,.2);color:var(--gold);font-size:20px;cursor:pointer}
+.bar button:disabled{opacity:.3;cursor:default}
+.bar button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#where{min-width:9em;text-align:center;font-size:15px}
+@media (prefers-reduced-motion:reduce){.leaf,.stage{transition:none!important}}
 </style>
 </head>
 <body>
-
-<header class="hero" id="hero">
-  <div class="cover"><img src="images/cover.jpg" alt="Elton and Ayisha"></div>
-  <h1>Elton & Ayisha</h1>
-  <p>Just us, since 30 January 2026 ♡</p>
-  <div class="counter">
-    <div><b id="d">0</b><span>Days</span></div>
-    <div><b id="h">0</b><span>Hours</span></div>
-    <div><b id="m">0</b><span>Minutes</span></div>
-    <div><b id="s">0</b><span>Seconds</span></div>
-  </div>
-  <div class="scroll">↓</div>
-</header>
-
-<section>
-  <h2>Where It All Started</h2>
-  <p class="sub">30 January 2026: one picture, and everything after it.</p>
-  <div class="start"><div class="photo" onclick="lbimg.src=this.querySelector('img').src;lb.classList.add('open')"><img src="images/start.jpg" alt="Elton and Ayisha, where it all started"><p>Day one ♡</p></div></div>
-</section>
-<div class="divider">♡ ♡ ♡</div>
-
-<section>
-  <h2>Dinner Nights</h2>
-  <p class="sub">Good food, better company.</p>
-  <div class="grid" data-folder="dinner" data-caption="Dinner night ♡"></div>
-</section>
-<div class="divider">♡ ♡ ♡</div>
-
-<section>
-  <h2>Morning Calls</h2>
-  <p class="sub">Blurry, sleepy, laughing. The best way to start a day.</p>
-  <div class="grid" data-folder="calls" data-caption="Morning call ♡"></div>
-</section>
-<div class="divider">♡ ♡ ♡</div>
-
-<section>
-  <h2>FaceTime</h2>
-  <p class="sub">Mi amor on the other side of the screen.</p>
-  <div class="grid" data-folder="facetime" data-caption="FaceTime ♡"></div>
-</section>
-<div class="divider">♡ ♡ ♡</div>
-
-<section>
-  <h2>Night Learning</h2>
-  <p class="sub">Late nights, books open, still laughing.</p>
-  <div class="grid" data-folder="learning" data-caption="Night learning"></div>
-</section>
-<div class="divider">♡ ♡ ♡</div>
-
-<section>
-  <h2>Colour Walk</h2>
-  <p class="sub">Covered in colour, grinning the whole way.</p>
-  <div class="grid" data-folder="colourwalk" data-caption="Colour walk"></div>
-</section>
-<div class="divider">♡ ♡ ♡</div>
-
-<section>
-  <h2>Matriculation</h2>
-  <p class="sub">Dressed up, sun out, us.</p>
-  <div class="grid" data-folder="hangouts" data-caption="Matriculation"></div>
-</section>
-
-<section>
-  <h2>My Winner</h2>
-  <p class="sub">That smile when she looks at me. Every time.</p>
-  <div class="grid" data-folder="winner" data-caption="My winner ♡"></div>
-</section>
-<div class="divider">♡ ♡ ♡</div>
-
-<section>
-  <h2>My Award Winner</h2>
-  <p class="sub">Dinner &amp; Awards Night. She took home the star. 🏆</p>
-  <div class="grid" data-folder="awards" data-caption="My award winner ♡"></div>
-</section>
-<div class="divider">♡ ♡ ♡</div>
-
-<section>
-  <h2>GAYO: My Fashionista</h2>
-  <p class="sub">Pearls on the glasses, vintage shirt, and serving looks at the conference.</p>
-  <div class="grid" data-folder="gayo" data-caption="My fashionista ♡"></div>
-</section>
-<div class="divider">♡ ♡ ♡</div>
-
-<section>
-  <h2>My Girl</h2>
-  <p class="sub">Ayisha, just being her.</p>
-  <div class="grid" data-folder="mygirl" data-caption="My girl ♡"></div>
-  <p class="sub" style="margin-top:2.5rem;font-family:'Dancing Script',cursive;font-size:1.7rem;opacity:1;color:var(--rose);max-width:700px;margin-left:auto;margin-right:auto;line-height:1.5">I don't care how silly you think you look in these pictures. You actually look small and cute, and someday I want to come back and look at them again. ♡</p>
-</section>
-<div class="divider">♡ ♡ ♡</div>
-
-<section>
-  <h2>Us</h2>
-  <p class="sub">Me in your screen, you in mine.</p>
-  <div class="grid" data-folder="us" data-caption="Us ♡"></div>
-</section>
-<div class="divider">♡ ♡ ♡</div>
-
-<section>
-  <h2>You</h2>
-  <p class="sub">Just you. Laughing, posing, being the best part of every day.</p>
-  <div class="grid" data-folder="you" data-caption="You ♡"></div>
-</section>
-<div class="divider">♡ ♡ ♡</div>
-
-<section>
-  <div class="note">
-    <p>Ayisha, from the 30th of January until now, every dinner, every late study night and every random hangout has been better because you were there. Here's to us, and to many more moments that are just ours.</p>
-    <div class="sign">— Elton, for my girl ♡</div>
-  </div>
-</section>
-
-<footer>Made with love · Elton & Ayisha</footer>
-
-<div class="lightbox" id="lb"><img id="lbimg" alt=""></div>
-
+<div class="stage" id="stage"><div class="book" id="book"></div></div>
+<div class="bar">
+  <button id="prev" aria-label="Previous page">‹</button>
+  <span id="where"></span>
+  <button id="next" aria-label="Next page">›</button>
+</div>
 <script>
-  // Counter
-  const start = new Date(2026, 0, 30);
-  function tick() {
-    let t = Math.max(0, Math.floor((Date.now() - start) / 1000));
-    d.textContent = Math.floor(t / 86400);
-    h.textContent = Math.floor(t % 86400 / 3600);
-    m.textContent = Math.floor(t % 3600 / 60);
-    s.textContent = t % 60;
-  }
-  tick(); setInterval(tick, 1000);
+{
+const pages = [{"t": "cover"}, {"t": "inside"}, {"t": "title", "h": "Where It All Started", "s": "30 January 2026"}, {"t": "photo", "src": "images/start.jpg", "c": "Day one"}, {"t": "title", "h": "Dinner Nights", "s": "Good food, better company.", "n": 6}, {"t": "text", "x": "Some of my favourite conversations happened over a plate of food with you. It was never really about the meal. It was about having someone to sit across from who made the whole day make sense."}, {"t": "photo", "src": "images/dinner/1.jpg", "c": "Dinner night"}, {"t": "photo", "src": "images/dinner/2.jpg", "c": "Dinner night"}, {"t": "photo", "src": "images/dinner/3.jpg", "c": "Dinner night"}, {"t": "photo", "src": "images/dinner/4.jpg", "c": "Dinner night"}, {"t": "photo", "src": "images/dinner/5.jpg", "c": "Dinner night"}, {"t": "photo", "src": "images/dinner/6.jpg", "c": "Dinner night"}, {"t": "title", "h": "Morning Calls", "s": "Blurry, sleepy, laughing. The best way to start a day.", "n": 15}, {"t": "text", "x": "There is something special about a friend who is the first voice you hear in the morning. Sleepy eyes, bad angles, no makeup, no filters, and still the best part of my day."}, {"t": "photo", "src": "images/calls/1.jpg", "c": "Morning call"}, {"t": "photo", "src": "images/calls/2.jpg", "c": "Morning call"}, {"t": "photo", "src": "images/calls/3.jpg", "c": "Morning call"}, {"t": "photo", "src": "images/calls/4.jpg", "c": "Morning call"}, {"t": "photo", "src": "images/calls/5.jpg", "c": "Morning call"}, {"t": "photo", "src": "images/calls/6.jpg", "c": "Morning call"}, {"t": "photo", "src": "images/calls/7.jpg", "c": "Morning call"}, {"t": "photo", "src": "images/calls/8.jpg", "c": "Morning call"}, {"t": "photo", "src": "images/calls/9.jpg", "c": "Morning call"}, {"t": "photo", "src": "images/calls/10.jpg", "c": "Morning call"}, {"t": "photo", "src": "images/calls/11.jpg", "c": "Morning call"}, {"t": "photo", "src": "images/calls/12.jpg", "c": "Morning call"}, {"t": "photo", "src": "images/calls/13.jpg", "c": "Morning call"}, {"t": "photo", "src": "images/calls/14.jpg", "c": "Morning call"}, {"t": "photo", "src": "images/calls/15.jpg", "c": "Morning call"}, {"t": "blank"}, {"t": "title", "h": "FaceTime", "s": "Mi amor on the other side of the screen.", "n": 7}, {"t": "text", "x": "Even when we're not in the same place, you find a way to be right there with me. Distance has never once made me feel far from you."}, {"t": "photo", "src": "images/facetime/1.jpg", "c": "FaceTime"}, {"t": "photo", "src": "images/facetime/2.jpg", "c": "FaceTime"}, {"t": "photo", "src": "images/facetime/3.jpg", "c": "FaceTime"}, {"t": "photo", "src": "images/facetime/4.jpg", "c": "FaceTime"}, {"t": "photo", "src": "images/facetime/5.jpg", "c": "FaceTime"}, {"t": "photo", "src": "images/facetime/6.jpg", "c": "FaceTime"}, {"t": "photo", "src": "images/facetime/7.jpg", "c": "FaceTime"}, {"t": "blank"}, {"t": "title", "h": "Night Learning", "s": "Late nights, books open, still laughing.", "n": 5}, {"t": "text", "x": "You made the hardest nights easier. Studying next to you never felt like work, because a good friend turns even the long nights into memories."}, {"t": "photo", "src": "images/learning/1.jpg", "c": "Night learning"}, {"t": "photo", "src": "images/learning/2.jpg", "c": "Night learning"}, {"t": "photo", "src": "images/learning/3.jpg", "c": "Night learning"}, {"t": "photo", "src": "images/learning/4.jpg", "c": "Night learning"}, {"t": "photo", "src": "images/learning/5.jpg", "c": "Night learning"}, {"t": "blank"}, {"t": "title", "h": "Colour Walk", "s": "Covered in colour, grinning the whole way.", "n": 2}, {"t": "text", "x": "Life with you is a little brighter, a little messier and a lot more fun. I'd get covered in colour with you any day."}, {"t": "photo", "src": "images/colourwalk/1.jpg", "c": "Colour walk"}, {"t": "photo", "src": "images/colourwalk/2.jpg", "c": "Colour walk"}, {"t": "title", "h": "Matriculation", "s": "Dressed up, sun out, us.", "n": 2}, {"t": "text", "x": "Big days feel bigger when you're beside me. I'm proud of every step you've taken, and grateful I got to stand next to you for this one."}, {"t": "photo", "src": "images/hangouts/1.jpg", "c": "Matriculation"}, {"t": "photo", "src": "images/hangouts/2.jpg", "c": "Matriculation"}, {"t": "title", "h": "My Winner", "s": "That smile when she looks at me. Every time.", "n": 7}, {"t": "text", "x": "Watching you laugh is one of my favourite things in this world. You don't even know how much light you bring into a room just by being in it."}, {"t": "photo", "src": "images/winner/1.jpg", "c": "My winner"}, {"t": "photo", "src": "images/winner/2.jpg", "c": "My winner"}, {"t": "photo", "src": "images/winner/3.jpg", "c": "My winner"}, {"t": "photo", "src": "images/winner/4.jpg", "c": "My winner"}, {"t": "photo", "src": "images/winner/5.jpg", "c": "My winner"}, {"t": "photo", "src": "images/winner/6.jpg", "c": "My winner"}, {"t": "photo", "src": "images/winner/7.jpg", "c": "My winner"}, {"t": "blank"}, {"t": "title", "h": "My Girl", "s": "Ayisha, just being her.", "n": 8}, {"t": "text", "x": "A real friend is someone who knows all of you and stays anyway. You've been that for me since the start of this year, and I don't take a single day of it for granted."}, {"t": "photo", "src": "images/mygirl/1.jpg", "c": "My girl"}, {"t": "photo", "src": "images/mygirl/2.jpg", "c": "My girl"}, {"t": "photo", "src": "images/mygirl/3.jpg", "c": "My girl"}, {"t": "photo", "src": "images/mygirl/4.jpg", "c": "My girl"}, {"t": "photo", "src": "images/mygirl/5.jpg", "c": "My girl"}, {"t": "photo", "src": "images/mygirl/6.jpg", "c": "My girl"}, {"t": "photo", "src": "images/mygirl/7.jpg", "c": "My girl"}, {"t": "photo", "src": "images/mygirl/8.jpg", "c": "My girl"}, {"t": "text", "x": "I don't care how silly you think you look in these pictures. You actually look small and cute, and someday I want to come back and look at them again."}, {"t": "blank"}, {"t": "title", "h": "Us", "s": "Me in your screen, you in mine.", "n": 2}, {"t": "text", "x": "Friendship isn't about how long you've known someone. It's about who walked in and never left. You walked in on the 30th of January, and I hope you never leave."}, {"t": "photo", "src": "images/us/1.jpg", "c": "Us"}, {"t": "photo", "src": "images/us/2.jpg", "c": "Us"}, {"t": "title", "h": "You", "s": "Just you. Laughing, posing, being the best part of every day.", "n": 15}, {"t": "text", "x": "If I could give you one thing, it would be the ability to see yourself the way I see you. Then you'd know how special you really are."}, {"t": "photo", "src": "images/you/1.jpg", "c": "You"}, {"t": "photo", "src": "images/you/2.jpg", "c": "You"}, {"t": "photo", "src": "images/you/3.jpg", "c": "You"}, {"t": "photo", "src": "images/you/4.jpg", "c": "You"}, {"t": "photo", "src": "images/you/5.jpg", "c": "You"}, {"t": "photo", "src": "images/you/6.jpg", "c": "You"}, {"t": "photo", "src": "images/you/7.jpg", "c": "You"}, {"t": "photo", "src": "images/you/8.jpg", "c": "You"}, {"t": "photo", "src": "images/you/9.jpg", "c": "You"}, {"t": "photo", "src": "images/you/10.jpg", "c": "You"}, {"t": "photo", "src": "images/you/11.jpg", "c": "You"}, {"t": "photo", "src": "images/you/12.jpg", "c": "You"}, {"t": "photo", "src": "images/you/13.jpg", "c": "You"}, {"t": "photo", "src": "images/you/14.jpg", "c": "You"}, {"t": "photo", "src": "images/you/15.jpg", "c": "You"}, {"t": "letter"}, {"t": "blank"}, {"t": "back"}];
+const TOTAL = 70;
+const start = new Date(2026, 0, 30);
+const book = document.getElementById('book'), stage = document.getElementById('stage');
+const days = () => Math.max(0, Math.floor((Date.now() - start) / 86400000));
 
-  // Floating hearts
-  const hero = document.getElementById('hero');
-  for (let i = 0; i < 18; i++) {
-    const el = document.createElement('span');
-    el.className = 'heart'; el.textContent = '♥';
-    el.style.left = Math.random() * 100 + '%';
-    el.style.fontSize = 12 + Math.random() * 22 + 'px';
-    el.style.animationDuration = 8 + Math.random() * 10 + 's';
-    el.style.animationDelay = -Math.random() * 15 + 's';
-    hero.appendChild(el);
+let pno = 0;
+const render = p => {
+  if (p.t !== 'cover' && p.t !== 'back') pno++;
+  const num = `<div class="pno">${pno}</div>`;
+  switch (p.t) {
+    case 'cover': return `<div class="inner">
+      <div class="photo"><img data-src="images/cover.jpg" alt="Elton and Ayisha"></div>
+      <h1>Elton &amp; Ayisha</h1><div class="since">since 30 January 2026</div>
+      <div class="hint">tap to open ›</div></div>`;
+    case 'inside': return `<div class="inner"><p class="small">this little book belongs to</p>
+      <div class="script" style="font-size:40px;color:var(--rose);line-height:1.1;margin:6px 0 18px">Ayisha</div>
+      <div class="days" data-days>${days()}</div><p class="small">days of us, and counting</p>
+      <div class="orn">♡ ♡ ♡</div><p class="small">${TOTAL} moments inside. Turn the pages slowly.</p>${num}</div>`;
+    case 'title': return `<div class="inner title"><div class="orn">♡</div><h2>${p.h}</h2><p>${p.s}</p>
+      <div class="orn">♡ ♡ ♡</div>${p.n ? `<div class="count">${p.n} ${p.n > 1 ? 'pages' : 'page'}</div>` : ''}${num}</div>`;
+    case 'photo': return `<div class="inner"><div class="pic"><img data-src="${p.src}" alt="${p.c}"></div><div class="cap">${p.c} ♡</div>${num}</div>`;
+    case 'text': return `<div class="inner"><div class="orn">♡</div><p class="msg">${p.x}</p>${num}</div>`;
+    case 'letter': return `<div class="inner"><p class="msg">Ayisha, from the 30th of January until now, every dinner, every late study night and every random hangout has been better because you were there. Here's to us, and to many more moments that are just ours.</p><div class="sign">Elton, for my girl ♡</div>${num}</div>`;
+    case 'back': return `<div class="inner backcover cover"><div class="photo"><img data-src="images/cover.jpg" alt="Elton and Ayisha"></div><h2>Dear Diary</h2><p>Elton &amp; Ayisha</p></div>`;
+    default: return `<div class="inner"><div class="orn">♡</div>${num}</div>`;
   }
+};
+const isLeather = t => t === 'cover' || t === 'back';
 
-  // Galleries: loads images/<folder>/1.jpg, 2.jpg ... up to 12; placeholders if none found
-  document.querySelectorAll('.grid').forEach(grid => {
-    const folder = grid.dataset.folder, cap = grid.dataset.caption;
-    let found = 0, pending = 20;
-    for (let i = 1; i <= 20; i++) {
-      const img = new Image();
-      img.src = `images/${folder}/${i}.jpg`;
-      img.onload = () => {
-        found++;
-        const card = document.createElement('div');
-        card.className = 'photo'; card.style.order = i;
-        card.innerHTML = `<p>${cap}</p>`;
-        card.prepend(img);
-        card.onclick = () => { lbimg.src = img.src; lb.classList.add('open'); };
-        grid.appendChild(card);
-        if (--pending === 0) done();
-      };
-      img.onerror = () => { if (--pending === 0) done(); };
-    }
-    function done() {
-      if (found) return;
-      const sec = grid.closest('section'), div = sec.nextElementSibling;
-      sec.style.display = 'none';
-      if (div && div.classList.contains('divider')) div.style.display = 'none';
-    }
+const L = pages.length / 2, leaves = [];
+for (let i = 0; i < L; i++) {
+  const f = pages[2 * i], b = pages[2 * i + 1];
+  const el = document.createElement('div');
+  el.className = 'leaf';
+  el.innerHTML = `<div class="face front ${isLeather(f.t) ? 'leather cover' : 'paper'}">${render(f)}</div>
+    <div class="face back ${isLeather(b.t) ? 'leather backcover' : 'paper'}">${render(b)}</div>`;
+  book.appendChild(el); leaves.push(el);
+}
+
+let cur = 0, narrow = false;
+const loadNear = () => {
+  leaves.forEach((el, i) => {
+    if (i < cur - 2 || i > cur + 2) return;
+    el.querySelectorAll('img[data-src]').forEach(im => {
+      im.onload = () => im.classList.add('on');
+      im.src = im.dataset.src; im.removeAttribute('data-src');
+    });
   });
-  lb.onclick = () => lb.classList.remove('open');
+};
+const where = document.getElementById('where'), prev = document.getElementById('prev'), next = document.getElementById('next');
+const update = () => {
+  leaves.forEach((el, i) => {
+    el.classList.toggle('flipped', i < cur);
+    el.classList.toggle('keep', cur === L && i === L - 1);
+    el.style.zIndex = i < cur ? i : L - i;
+  });
+  if (!narrow) {
+    const W = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--W'));
+    stage.style.transform = cur === 0 ? `translateX(${-W / 2}px)` : cur === L ? `translateX(${W / 2}px)` : 'none';
+  } else {
+    const W = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--W'));
+    stage.style.transform = cur === L ? `translateX(${W}px)` : 'none';
+  }
+  where.textContent = cur === 0 ? 'Cover' : cur === L ? 'Dear Diary' : narrow ? `Page ${cur * 2 - 1} of ${pages.length - 2}` : `Pages ${cur * 2 - 1}–${cur * 2} of ${pages.length - 2}`;
+  prev.disabled = cur === 0; next.disabled = cur === L;
+  loadNear();
+};
+const go = d => {
+  const n = Math.max(0, Math.min(L, cur + d));
+  if (n === cur) return;
+  const i = d > 0 ? cur : n;
+  cur = n; update();
+  leaves[i].style.zIndex = L + 1;
+  clearTimeout(go.t); go.t = setTimeout(update, 950);
+};
+
+const size = () => {
+  const vw = innerWidth, vh = innerHeight - 90;
+  narrow = vw < 760;
+  document.body.classList.toggle('narrow', narrow);
+  let W = narrow ? Math.min(vw * .92, vh * .72) : Math.min(vw * .44, vh * .72, 460);
+  W = Math.round(W);
+  document.documentElement.style.setProperty('--W', W + 'px');
+  document.documentElement.style.setProperty('--H', Math.round(W / .72) + 'px');
+  update();
+};
+addEventListener('resize', size);
+
+prev.onclick = () => go(-1);
+next.onclick = () => go(1);
+addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+stage.addEventListener('click', e => {
+  const r = stage.getBoundingClientRect(), x = e.clientX - r.left;
+  if (narrow) go(x > r.width * .35 ? 1 : -1);
+  else go(x > r.width / 2 || cur === 0 ? 1 : -1);
+});
+let sx = null;
+stage.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+stage.addEventListener('touchend', e => {
+  if (sx === null) return;
+  const dx = e.changedTouches[0].clientX - sx; sx = null;
+  if (Math.abs(dx) > 40) { e.preventDefault(); go(dx < 0 ? 1 : -1); }
+});
+setInterval(() => document.querySelectorAll('[data-days]').forEach(d => d.textContent = days()), 60000);
+size();
+}
 </script>
 </body>
 </html>
