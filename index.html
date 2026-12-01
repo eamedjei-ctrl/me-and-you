@@ -20,7 +20,9 @@ body{background:radial-gradient(ellipse at 50% 35%,#3b2a8a 0%,#1a2366 45%,var(--
 .narrow .stage{width:var(--W)}
 .book{position:absolute;top:0;left:var(--W);width:var(--W);height:var(--H)}
 .narrow .book{left:0}
-.leaf{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.05,.3,1);cursor:pointer}
+.leaf.far{visibility:hidden}
+.leaf.far *{animation:none!important}
+.leaf{position:absolute;inset:0;will-change:transform;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.05,.3,1);cursor:pointer}
 .leaf.flipped{transform:rotateY(-180deg)}
 .narrow .leaf.keep{visibility:visible!important}
 .narrow .leaf.flipped{visibility:hidden;transition:transform .9s cubic-bezier(.45,.05,.3,1),visibility 0s .9s}
@@ -54,14 +56,14 @@ body{background:radial-gradient(ellipse at 50% 35%,#3b2a8a 0%,#1a2366 45%,var(--
 .pic{width:100%;flex:1;position:relative;min-height:0}
 .pic img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;object-fit:contain;background:#fff;padding:6px 6px 8px;box-shadow:0 6px 16px rgba(30,25,80,.25);opacity:0;transition:opacity .4s}
 .pic img.on{opacity:1}
-.pic img{transform:rotate(-1deg);animation:glow 3.2s ease-in-out infinite}
+.pic img{transform:rotate(-1deg);box-shadow:0 6px 16px rgba(30,25,80,.25),0 0 14px 3px rgba(201,167,255,.55),0 0 30px 8px rgba(143,211,255,.25)}
 @keyframes glow{0%,100%{box-shadow:0 6px 16px rgba(30,25,80,.25),0 0 14px 3px rgba(201,167,255,.55),0 0 30px 8px rgba(143,211,255,.25)}50%{box-shadow:0 6px 16px rgba(30,25,80,.25),0 0 20px 6px rgba(255,211,107,.55),0 0 40px 12px rgba(201,167,255,.3)}}
 .lights{position:relative;width:100%;height:26px;flex:none;display:flex;justify-content:space-between;align-items:flex-start;padding:0 30px;margin-bottom:4px}
 .lights::before{content:'';position:absolute;left:0;right:0;top:-6px;height:18px;border-bottom:1.5px solid rgba(60,50,90,.45);border-radius:0 0 50% 50%}
 .lights i{position:relative;width:9px;height:13px;border-radius:50% 50% 45% 45%;background:var(--c);margin-top:calc(6px + 6px * var(--y,0));box-shadow:0 0 8px 3px var(--c);animation:twinkle 1.6s ease-in-out infinite;animation-delay:var(--d)}
 .lights i:nth-child(2),.lights i:nth-child(10){--y:.6}.lights i:nth-child(3),.lights i:nth-child(9){--y:1}.lights i:nth-child(4),.lights i:nth-child(8){--y:1.3}.lights i:nth-child(5),.lights i:nth-child(6),.lights i:nth-child(7){--y:1.5}
 .lights i::before{content:'';position:absolute;top:-4px;left:2px;width:5px;height:5px;background:#5a5470;border-radius:1px}
-@keyframes twinkle{0%,100%{opacity:1;box-shadow:0 0 9px 3px var(--c)}50%{opacity:.45;box-shadow:0 0 3px 1px var(--c)}}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.4}}
 .paper .inner::before,.paper .inner::after{position:absolute;font-size:22px;line-height:1;opacity:.85;pointer-events:none;filter:saturate(.9)}
 .paper .inner::before{content:'🌸';top:8px;left:10px;transform:rotate(-18deg)}
 .paper .inner::after{content:'🌷';bottom:8px;right:10px;transform:rotate(14deg)}
@@ -90,10 +92,12 @@ body{background:radial-gradient(ellipse at 50% 35%,#3b2a8a 0%,#1a2366 45%,var(--
 #music.off{opacity:.45}
 #ytbox{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.001;pointer-events:none;overflow:hidden;z-index:-1}
 #ytbox iframe{width:200px;height:113px}
-#ytbox.cover-tap{inset:0;width:100%;height:100%;z-index:101;pointer-events:auto}
-#ytbox.cover-tap iframe{width:100%;height:100%}
-#intro{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 35%,#3b2a8a 0%,#1a2366 50%,#120f33 90%)}
-#intro.show{display:flex}
+#ytslot{margin:22px auto 10px;width:min(300px,80vw);aspect-ratio:16/9;border-radius:12px;overflow:hidden;box-shadow:0 0 0 2px rgba(207,216,255,.5),0 0 30px rgba(201,167,255,.6)}
+#ytbox.inslot{position:static;width:100%;height:100%;opacity:1;pointer-events:auto;z-index:auto}
+#ytbox.inslot iframe{width:100%;height:100%}
+#skip{background:none;border:0;color:#b9b6e6;font:italic 15px 'Cormorant Garamond',serif;text-decoration:underline;cursor:pointer;padding:10px;min-height:44px}
+#intro{position:fixed;inset:0;z-index:100;display:flex;opacity:0;pointer-events:none;transition:opacity .8s ease;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 35%,#3b2a8a 0%,#1a2366 50%,#120f33 90%)}
+#intro.show{opacity:1;pointer-events:auto}
 .pulse{font-size:40px;margin-top:22px;animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.25)}}
 #where{min-width:9em;text-align:center;font-size:15px}
@@ -110,7 +114,7 @@ body{background:radial-gradient(ellipse at 50% 35%,#3b2a8a 0%,#1a2366 45%,var(--
 </style>
 </head>
 <body>
-<div id="intro" class="show"><div><div class="script" style="font-size:44px;color:#fff;line-height:1.1">For Ayisha 💜</div><p style="margin-top:12px;color:#dfe3ff;font-style:italic;font-size:18px">Turn your sound on 🔊<br>and tap anywhere to open our book</p><div class="pulse">💜</div></div></div>
+<div id="intro" class="show"><div><div class="script" style="font-size:44px;color:#fff;line-height:1.1">For Ayisha 💜</div><p style="margin-top:12px;color:#dfe3ff;font-style:italic;font-size:18px">Turn your sound on 🔊<br>then tap ▶ to play our song 🎵</p><div id="ytslot"></div><button id="skip" type="button">open without music</button></div></div>
 <div class="stage" id="stage"><div class="book" id="book"></div></div>
 <div class="bar">
   <button id="prev" aria-label="Previous page">‹</button>
@@ -176,6 +180,7 @@ const update = () => {
   leaves.forEach((el, i) => {
     el.classList.toggle('flipped', i < cur);
     el.classList.toggle('keep', cur === L && i === L - 1);
+    el.classList.toggle('far', i < cur - 2 || i > cur + 1);
     el.style.zIndex = i < cur ? i : L - i;
   });
   if (!narrow) {
@@ -249,13 +254,13 @@ document.addEventListener('click', async e => {
   } catch (err) { b.textContent = 'Download failed, try again'; setTimeout(() => b.textContent = label, 3000); }
 });
 // background song: girl in red, "we fell in love in October" (YouTube embed), looping the "you will be my girl" part
-const SONG = { id: 'WECKJ1VzCVA', start: 135, end: 175 };  // 2:15 to 2:55, on repeat
+const SONG = { id: 'iggmiF7DNoM', start: 135, end: 175 };  // 2:15 to 2:55, on repeat
 let yt = null, ytReady = false, wantMusic = true, playing = false;
 const mBtn = document.getElementById('music');
 const syncBtn = () => mBtn.classList.toggle('off', !playing);
 const intro = document.getElementById('intro');
-const box = document.createElement('div'); box.id = 'ytbox'; box.className = 'cover-tap';
-box.innerHTML = '<div id="ytp"></div>'; document.body.appendChild(box);
+const box = document.createElement('div'); box.id = 'ytbox'; box.className = 'inslot';
+box.innerHTML = '<div id="ytp"></div>'; document.getElementById('ytslot').appendChild(box);
 const closeIntro = () => {
   if (!intro.classList.contains('show')) return;
   intro.classList.remove('show'); box.className = '';
@@ -264,7 +269,7 @@ const play = () => { if (ytReady) { if (yt.getCurrentTime() < SONG.start - 1) yt
 window.onYouTubeIframeAPIReady = () => {
   yt = new YT.Player('ytp', {
     width: '100%', height: '100%', videoId: SONG.id,
-    playerVars: { start: SONG.start, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, disablekb: 1, fs: 0, iv_load_policy: 3 },
+    playerVars: { start: SONG.start, controls: 1, playsinline: 1, rel: 0, modestbranding: 1, disablekb: 1, fs: 0, iv_load_policy: 3 },
     events: {
       onReady: () => { ytReady = true; yt.setVolume(75); },
       onStateChange: e => {
@@ -279,9 +284,7 @@ const tag = document.createElement('script'); tag.src = 'https://www.youtube.com
 setInterval(() => { if (ytReady && playing && yt.getCurrentTime() >= SONG.end) yt.seekTo(SONG.start, true); }, 400);
 // her first tap lands on the (invisible) player, which is what iPhones need to allow sound.
 // If the player doesn't start within a moment, open the book anyway and try once more.
-addEventListener('blur', () => setTimeout(() => { if (intro.classList.contains('show')) { play(); setTimeout(closeIntro, 600); } }, 700));
-intro.addEventListener('click', () => { play(); closeIntro(); });
-setTimeout(() => { if (!ytReady) box.className = ''; }, 6000);  // YouTube blocked: let taps reach the intro
+document.getElementById('skip').addEventListener('click', e => { e.stopPropagation(); wantMusic = false; closeIntro(); });
 mBtn.onclick = e => {
   e.stopPropagation();
   if (playing) { wantMusic = false; yt && yt.pauseVideo(); } else { wantMusic = true; play(); }
