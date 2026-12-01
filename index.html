@@ -225,7 +225,7 @@ document.addEventListener('click', async e => {
   } catch (err) { b.textContent = 'Download failed, try again'; setTimeout(() => b.textContent = label, 3000); }
 });
 // background song: girl in red, "we fell in love in October" (YouTube embed), looping the "you will be my girl" part
-const SONG = { id: 'WECKJ1VzCVA', start: 125, end: 9999 };  // seconds; end 9999 = until the song ends
+const SONG = { id: 'WECKJ1VzCVA', start: 135, end: 175 };  // the 'my girl, my girl, my girl, you will be my girl' part (2:15 to 2:55), on repeat
 let yt = null, ytReady = false, wantMusic = true, started = false, playing = false;
 const mBtn = document.getElementById('music');
 const syncBtn = () => mBtn.classList.toggle('off', !playing);
