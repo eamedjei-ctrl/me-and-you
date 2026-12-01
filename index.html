@@ -70,6 +70,7 @@ body{background:radial-gradient(ellipse at 50% 35%,#3b2a8a 0%,#1a2366 45%,var(--
 .bar button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(207,216,255,.6);background:rgba(0,0,0,.2);color:var(--gold);font-size:20px;cursor:pointer}
 .bar button:disabled{opacity:.3;cursor:default}
 .bar button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#music.off{opacity:.45}
 #where{min-width:9em;text-align:center;font-size:15px}
 @media (max-width:759px){
   body{gap:10px;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
@@ -88,6 +89,7 @@ body{background:radial-gradient(ellipse at 50% 35%,#3b2a8a 0%,#1a2366 45%,var(--
 <div class="bar">
   <button id="prev" aria-label="Previous page">‹</button>
   <span id="where"></span>
+  <button id="music" aria-label="Music on or off" title="Music">🎵</button>
   <button id="next" aria-label="Next page">›</button>
 </div>
 <script>
@@ -219,6 +221,53 @@ document.addEventListener('click', async e => {
     b.textContent = label;
   } catch (err) { b.textContent = 'Download failed, try again'; setTimeout(() => b.textContent = label, 3000); }
 });
+// soft generated piano-pad music (original, made in the browser)
+const music = (() => {
+  let ctx, master, on = false, timer, step = 0;
+  const chords = [[60,64,67,71],[57,60,64,67],[65,69,72,76],[62,65,69,72]]; // Cmaj7 Am7 Fmaj7 Dm7
+  const hz = m => 440 * 2 ** ((m - 69) / 12);
+  const note = (m, t, dur, vol, type) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = hz(m);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + (type === 'sine' ? .02 : 1.2));
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + .1);
+  };
+  const tick = () => {
+    const t = ctx.currentTime + .05, c = chords[Math.floor(step / 8) % 4], i = step % 8;
+    if (i === 0) { c.forEach(m => note(m - 12, t, 7.5, .05, 'triangle')); note(c[0] - 24, t, 7.5, .06, 'sine'); }
+    const pat = [0, 2, 1, 3, 2, 1, 3, 2];
+    if (i % 2 === 0 || Math.random() < .5) note(c[pat[i]] + 12, t, 2.4, .045, 'sine');
+    step++;
+  };
+  const start = () => {
+    if (!ctx) {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      master = ctx.createGain(); master.gain.value = .0001;
+      const d = ctx.createDelay(); d.delayTime.value = .42;
+      const fb = ctx.createGain(); fb.gain.value = .35;
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200;
+      master.connect(lp); lp.connect(ctx.destination); lp.connect(d); d.connect(fb); fb.connect(d); d.connect(ctx.destination);
+    }
+    ctx.resume(); on = true;
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.linearRampToValueAtTime(.9, ctx.currentTime + 2);
+    clearInterval(timer); timer = setInterval(tick, 950); tick();
+  };
+  const stop = () => {
+    on = false; clearInterval(timer);
+    if (ctx) master.gain.linearRampToValueAtTime(.0001, ctx.currentTime + 1);
+  };
+  return { start, stop, get on() { return on; } };
+})();
+const mBtn = document.getElementById('music');
+let wantMusic = true, started = false;
+const syncBtn = () => mBtn.classList.toggle('off', !music.on);
+mBtn.onclick = e => { e.stopPropagation(); started = true; if (music.on) { wantMusic = false; music.stop(); } else { wantMusic = true; music.start(); } syncBtn(); };
+const firstTouch = () => { if (!started && wantMusic) { started = true; try { music.start(); } catch (_) {} syncBtn(); } };
+addEventListener('pointerdown', firstTouch, { once: true });
+addEventListener('keydown', firstTouch, { once: true });
+syncBtn();
 setInterval(() => document.querySelectorAll('[data-days]').forEach(d => d.textContent = days()), 60000);
 size();
 }
